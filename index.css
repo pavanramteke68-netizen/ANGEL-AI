@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-sans: "DM Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  --color-blush-50: #FFF7F9;
+  --color-blush-100: #FDEEF3;
+  --color-blush-200: #F9D6E3;
+  --color-blush-300: #F3B3CB;
+  --color-rose-brand: #D63B74;
+  --color-rose-brand-hover: #B92D61;
+  --color-plum-900: #2A1A22;
+  --color-plum-600: #6E5661;
+  --color-plum-400: #9C838F;
+  --color-rose-border: #F2DCE4;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+    background-color: #FFF7F9;
+    color: #2A1A22;
+    overscroll-behavior-y: none;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Smooth safe-area helpers for Android/iOS notches & gesture bars */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0px, env(safe-area-inset-top));
+}
+
+/* Subtle compositor-only companion breathing & voice pulse */
+@keyframes naira-breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.09);
+    opacity: 0.85;
+  }
+}
+
+@keyframes naira-dot {
+  0%, 80%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+@keyframes naira-wave {
+  0%, 100% {
+    transform: scaleY(0.4);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes naira-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-naira-breathe {
+  animation: naira-breathe 2.4s ease-in-out infinite;
+}
+
+.animate-naira-dot {
+  animation: naira-dot 1.2s ease-in-out infinite;
+}
+
+.animate-naira-wave {
+  animation: naira-wave 0.9s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.animate-naira-rise {
+  animation: naira-rise 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-naira-breathe,
+  .animate-naira-dot,
+  .animate-naira-wave,
+  .animate-naira-rise {
+    animation: none !important;
+  }
+}
+
+/* Subtle blush scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #EBC9D6;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #DDA8BC;
+}

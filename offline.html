@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#FFF7F9" />
+    <title>NAIRA AI — Offline</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: #fff7f9;
+        color: #2a1a22;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+      .card {
+        width: 100%;
+        max-width: 360px;
+        background: #ffffff;
+        border: 1px solid #f2dce4;
+        border-radius: 28px;
+        padding: 32px 24px;
+        text-align: center;
+        box-shadow: 0 20px 50px -24px rgba(42, 26, 34, 0.14);
+      }
+      .icon {
+        width: 88px;
+        height: 88px;
+        border-radius: 9999px;
+        object-fit: cover;
+        border: 3px solid #fdeef3;
+        margin-bottom: 18px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      p {
+        margin: 10px 0 24px;
+        font-size: 14px;
+        line-height: 1.55;
+        color: #6e5661;
+      }
+      button {
+        appearance: none;
+        border: none;
+        width: 100%;
+        min-height: 48px;
+        border-radius: 16px;
+        background: #d63b74;
+        color: #ffffff;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button:active {
+        transform: scale(0.98);
+        background: #b92d61;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <img class="icon" src="/pwa-192x192.png" alt="NAIRA AI" />
+      <h1>You are offline</h1>
+      <p>
+        NAIRA AI needs an internet connection for new AI replies and voice
+        recognition. Reconnect and tap below to continue chatting.
+      </p>
+      <button type="button" onclick="window.location.reload()">Try Again</button>
+    </main>
+  </body>
+</html>
